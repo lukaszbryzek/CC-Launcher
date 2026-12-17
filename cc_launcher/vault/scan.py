@@ -70,7 +70,9 @@ def scan(locations: Locations, disabled: frozenset[str] = frozenset()) -> Scan:
 
         # A parent that is not itself a project simply has no description to
         # borrow. That is not a gap: nothing in the loaders depends on it.
-        parent = strip_wikilink(frontmatter.get("parent_project")) or None
+        # An em dash is the vault's deliberate no-value, so it means no parent.
+        parent = strip_wikilink(frontmatter.get("parent_project"))
+        parent = None if parent in ("", "—") else parent
         parent_frontmatter = notes.get(parent, {}) if parent else {}
 
         entries.append(Entry(
