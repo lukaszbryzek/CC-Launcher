@@ -8,5 +8,5 @@ description: |
   Updates follow published releases by default; --update-nightly follows the
   branch tip instead.
 repository: https://github.com/lukaszbryzek/CC-Launcher
-version: 0.1.0
+version: 0.1.1
 author: Łukasz Bryzek
